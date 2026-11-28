@@ -40,7 +40,12 @@ MODEL_FILES = {
 def fingerprint(path):
     with path.open("rb") as stream:
         hashed = hashlib.file_digest(stream, "sha256").hexdigest()
-    return {"bytes": path.stat().st_size, "sha256": hashed}
+    result = {"bytes": path.stat().st_size, "sha256": hashed}
+    if path.name == "vercel.json":
+        # Vercel rewrites this JSON's whitespace during upload.
+        canonical = json.dumps(json.loads(path.read_text()), sort_keys=True, separators=(",", ":"))
+        result["canonical_json_sha256"] = hashlib.sha256(canonical.encode()).hexdigest()
+    return result
 
 
 def prepare(root, output):

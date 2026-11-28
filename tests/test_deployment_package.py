@@ -13,6 +13,11 @@ SPEC = importlib.util.spec_from_file_location(
 PACKAGER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PACKAGER)
 MODEL_FILES, prepare = PACKAGER.MODEL_FILES, PACKAGER.prepare
+BUILD_SPEC = importlib.util.spec_from_file_location(
+    "phishguard_build_models", Path(__file__).resolve().parents[1] / "deploy/vercel/build_models.py"
+)
+BUILD = importlib.util.module_from_spec(BUILD_SPEC)
+BUILD_SPEC.loader.exec_module(BUILD)
 
 
 @pytest.fixture
@@ -48,7 +53,10 @@ def repository(tmp_path, monkeypatch):
         ".vercelignore",
         "build_models.py",
     ):
-        write("deploy/vercel/" + name, b"fixture")
+        write(
+            "deploy/vercel/" + name,
+            b'{"framework":"fastapi"}' if name == "vercel.json" else b"fixture",
+        )
     for name in ("data/raw/private-email.txt", ".env", "models/baseline-v2/training-report.json"):
         write(name, b"PRIVATE_SENTINEL")
 
@@ -91,3 +99,37 @@ def test_refuses_existing_or_external_destination(repository):
     assert marker.read_text() == "preserve"
     with pytest.raises(ValueError, match="inside"):
         prepare(repository, repository / "outside-dist")
+
+
+def test_build_accepts_cli_json_formatting_only(repository):
+    output = repository / "dist/vercel"
+    prepare(repository, output)
+    files = json.loads((output / "deployment-manifest.json").read_text())["included_files"]
+    (output / "vercel.json").write_text('{\n  "framework": "fastapi"\n}\n')
+    BUILD.verify_files(output, files)
+    (output / "vercel.json").write_text('{"framework":"fastapi","name":"phishguard","version":2}')
+    BUILD.verify_files(output, files)
+    (output / "vercel.json").write_text('{"framework":"fastapi","version":3}')
+    with pytest.raises(ValueError, match="configuration_mismatch"):
+        BUILD.verify_files(output, files)
+    (output / "vercel.json").write_text('{"framework":"other"}')
+    with pytest.raises(ValueError, match="configuration_mismatch"):
+        BUILD.verify_files(output, files)
+
+
+def test_build_rejects_changed_model_and_source(repository):
+    output = repository / "dist/vercel"
+    prepare(repository, output)
+    files = json.loads((output / "deployment-manifest.json").read_text())["included_files"]
+    for name in ("models/baseline-v2/model.json", "src/phishguard/__init__.py"):
+        path = output / name
+        original = path.read_bytes()
+        path.write_bytes(b"x" * len(original))
+        with pytest.raises(ValueError, match="digest_mismatch"):
+            BUILD.verify_files(output, files)
+        path.write_bytes(original)
+
+
+def test_build_rejects_manifest_path_escape(repository):
+    with pytest.raises(ValueError, match="file_missing"):
+        BUILD.verify_files(repository / "dist", {"../.env": {"bytes": 16, "sha256": "unused"}})
