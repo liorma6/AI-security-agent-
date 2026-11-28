@@ -1,0 +1,163 @@
+{
+  "checked_on": "2026-11-28",
+  "url": "https://phishguard-delta-hazel.vercel.app",
+  "environment": "Vercel Linux Python 3.13, Hobby, Fluid Compute, Large Functions beta",
+  "deployment_source_commit": "63b6870265621f87e587cd0a1583e72a81516827",
+  "source_worktree_dirty": false,
+  "authentication": "Public HTTP checks; no Authorization header or Vercel login cookies",
+  "cohort": "Three invented fixtures only; no training or evaluation datasets loaded",
+  "comparisons": [
+    {
+      "model": "finetuned",
+      "fixture": "meeting",
+      "threshold": 0.69,
+      "label": "legitimate",
+      "score": 0.07254213839769363,
+      "windows_score_delta": 3.725290298461914e-07,
+      "truncated": false,
+      "request_seconds": 6.191
+    },
+    {
+      "model": "finetuned",
+      "fixture": "inert_markup",
+      "threshold": 0.69,
+      "label": "legitimate",
+      "score": 0.00903511606156826,
+      "windows_score_delta": 0.0,
+      "truncated": false,
+      "request_seconds": 0.194
+    },
+    {
+      "model": "finetuned",
+      "fixture": "long_text",
+      "threshold": 0.69,
+      "label": "phishing",
+      "score": 0.9638800024986267,
+      "windows_score_delta": 0.0,
+      "truncated": true,
+      "request_seconds": 0.237
+    },
+    {
+      "model": "baseline_v2",
+      "fixture": "meeting",
+      "threshold": 0.31,
+      "label": "legitimate",
+      "score": 0.2523085998136081,
+      "windows_score_delta": 0.0,
+      "truncated": false,
+      "request_seconds": 0.384
+    },
+    {
+      "model": "baseline_v2",
+      "fixture": "inert_markup",
+      "threshold": 0.31,
+      "label": "phishing",
+      "score": 0.34268849913320526,
+      "windows_score_delta": 0.0,
+      "truncated": false,
+      "request_seconds": 0.356
+    },
+    {
+      "model": "baseline_v2",
+      "fixture": "long_text",
+      "threshold": 0.31,
+      "label": "legitimate",
+      "score": 0.22251326256038137,
+      "windows_score_delta": 0.0,
+      "truncated": false,
+      "request_seconds": 0.231
+    },
+    {
+      "model": "defended",
+      "fixture": "meeting",
+      "threshold": 0.07,
+      "label": "legitimate",
+      "score": 0.009780879132449627,
+      "windows_score_delta": 4.6566128730773926e-09,
+      "truncated": false,
+      "request_seconds": 0.396
+    },
+    {
+      "model": "defended",
+      "fixture": "inert_markup",
+      "threshold": 0.07,
+      "label": "legitimate",
+      "score": 0.00354261277243495,
+      "windows_score_delta": 1.862645149230957e-09,
+      "truncated": false,
+      "request_seconds": 0.212
+    },
+    {
+      "model": "defended",
+      "fixture": "long_text",
+      "threshold": 0.07,
+      "label": "phishing",
+      "score": 0.9672262072563171,
+      "windows_score_delta": 0.0,
+      "truncated": true,
+      "request_seconds": 0.311
+    },
+    {
+      "model": "pretrained",
+      "fixture": "meeting",
+      "threshold": 0.45,
+      "label": "legitimate",
+      "score": 0.0008853349136188626,
+      "windows_score_delta": 8.731149137020111e-10,
+      "truncated": false,
+      "request_seconds": 1.017
+    },
+    {
+      "model": "pretrained",
+      "fixture": "inert_markup",
+      "threshold": 0.45,
+      "label": "phishing",
+      "score": 0.9949750900268555,
+      "windows_score_delta": 0.0,
+      "truncated": false,
+      "request_seconds": 0.248
+    },
+    {
+      "model": "pretrained",
+      "fixture": "long_text",
+      "threshold": 0.45,
+      "label": "legitimate",
+      "score": 0.014247952960431576,
+      "windows_score_delta": 0.0,
+      "truncated": true,
+      "request_seconds": 0.738
+    }
+  ],
+  "four_model_parity": "passed; same identity, labels, thresholds, tokens and evidence; score absolute tolerance 0.00001",
+  "private_file_routes": "All four returned 404",
+  "validation_statuses": [
+    403,
+    415,
+    422,
+    422,
+    413
+  ],
+  "application_suite": {
+    "passed": 375,
+    "seconds": 45.08,
+    "warnings": "One Starlette/httpx deprecation"
+  },
+  "test_scope": "Deployment compatibility, not new model-quality evaluation",
+  "resource_limits": "Not a load test; no independent measurement of cloud peak memory or cold-start distribution",
+  "browser": {
+    "protected_preview": "All four models returned real predictions in the browser",
+    "production": "Public alias loaded and original BERT prediction rendered successfully",
+    "capture": "Browser DOM checks; no native desktop capture session"
+  },
+  "provider": {
+    "project": "phishguard",
+    "plan": "hobby",
+    "fluid": true,
+    "large_functions_opt_in": "Preview and Production",
+    "deployment_id": "dpl_8DEj9Rwxv9WUDueRQnveDVTf59WJ",
+    "function_artifact_mb_reported": 690.66,
+    "uncompressed_bundle_mb_reported_before_opt_in": 1331.06,
+    "paid_upgrade": false,
+    "preview_authentication_retained": true
+  }
+}

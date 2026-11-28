@@ -1,6 +1,8 @@
 # Single-service web deployment
 
-Updated November 28, 2026. **Status: implemented and tested locally; no cloud deployment or public URL has been verified yet.** The target is one Vercel Hobby project containing the frontend, Python API and all four preserved inference models. The original local Gradio demo remains available.
+Updated November 28, 2026. **Status: deployed and verified publicly on Vercel Hobby.** Open [PhishGuard](https://phishguard-delta-hazel.vercel.app). One project contains the frontend, Python API and all four preserved inference models. The original local Gradio demo remains available.
+
+The production build uses clean source commit `63b6870265621f87e587cd0a1583e72a81516827`. Public HTTP checks used no authorization header or Vercel login cookies. Twelve predictions across three invented fixtures and four models passed compatibility checks against the Windows service. This is deployment verification, not another model-quality evaluation. See the [cloud check record](reports/hosting-cloud-checks.json).
 
 ## Hosting choice
 
@@ -8,7 +10,7 @@ The existing application needs native PyTorch, Transformers and scikit-learn plu
 
 Vercel supports FastAPI as a single Python function. Its current Large Functions beta permits bundles up to 5 GB on eligible Fluid Compute projects. Hobby has a 2 GB memory ceiling and a 300-second function-duration ceiling; this deployment requests 120 seconds. Standard Python bundles have a 500 MB limit, so the large-function option matters for the native dependencies. New projects are eligible by default; existing projects may need the project environment variable `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`. These provider limits were checked on November 28, 2026 and are not a guarantee that an untested account/build will succeed. [Function limits](https://vercel.com/docs/functions/limitations), [FastAPI deployment](https://vercel.com/docs/frameworks/backend/fastapi).
 
-Hobby is intended for personal, noncommercial use and has usage allowances. A small course demonstration is the intended workload; unlimited service and uptime are not promised. Confirm the actual project's Hobby plan and beta eligibility before publishing. No paid upgrade is configured or authorized by these files. [Hobby plan](https://vercel.com/docs/plans/hobby).
+Hobby is intended for personal, noncommercial use and has usage allowances. A small course demonstration is the intended workload; unlimited service and uptime are not promised. The deployed project was verified on Hobby, with Fluid Compute enabled. No paid upgrade was made. [Hobby plan](https://vercel.com/docs/plans/hobby).
 
 ## Request path and storage
 
@@ -46,7 +48,7 @@ From the repository with its existing local model artifacts:
 uv run --frozen --extra pretrained --extra demo python scripts/prepare_vercel.py --output dist/vercel-ready
 ```
 
-The [packager](../scripts/prepare_vercel.py) refuses an existing destination and restricts outputs to a new directory under `dist`. Choose another name for a subsequent package. It checks existing inference code and required model artifacts against the final freeze. The package version was already bumped to 0.9.0 after that freeze; its metadata file is checked against the current Git commit instead. New hosting files and copied artifacts receive a deployment manifest with exact byte counts and digests.
+The [packager](../scripts/prepare_vercel.py) refuses an existing destination and restricts outputs to a new directory under `dist`. Choose another name for a subsequent package. It checks existing inference code and required model artifacts against the final freeze. The package version was already bumped to 0.9.0 after that freeze; its metadata file is checked against the current Git commit instead. New hosting files and copied artifacts receive a deployment manifest with exact byte counts and digests. Vercel reformats `vercel.json` and adds project-name/platform-version metadata during builds. That file is compared as canonical JSON after removing those two allowed metadata fields; all source and model files retain exact byte/digest checks. Unexpected configuration changes still fail verification.
 
 Only the three locally trained model artifacts, fixed selection references, one aggregate pretrained validation report, source/runtime resources and deployment configuration are uploaded. Raw/processed email datasets, experimental prediction files, unrelated models, training reports, credentials, student IDs and submission documents are omitted. A fresh Git checkout alone does not contain the trained weights; restore the reviewed local artifacts before packaging. Do not deploy the whole research workspace or upload this model-containing package to the public Git repository.
 
@@ -54,24 +56,34 @@ The checked source upload is about 39.3 MB, below Vercel Hobby's 100 MB CLI sour
 
 Do not run `build_models.py` inside the directory you plan to upload: adding that model locally would exceed the Hobby upload limit. For local build verification, use a separate staging copy. The checked local build used `dist/vercel`; the clean upload is generated separately as `dist/vercel-ready`.
 
-## Publishing steps still to perform
+## Publishing and updating
 
-These account-dependent steps have **not** been executed. They require an authenticated Vercel account and confirmation of the selected project's free plan:
+The official Vercel CLI is authenticated to the owner's Hobby team. Project `phishguard` uses the FastAPI preset. The first cloud attempt exposed Vercel's automatic JSON changes; the packaging check was corrected without changing inference. The initial model bundle exceeded the standard 500 MB limit (the builder reported 1,331.06 MB). Explicitly setting `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` for Preview and Production enabled the supported beta. The successful production build verified the pinned model, compiled Python and deployed one function. Vercel's inspection reports a 690.66 MB function artifact; this is a different provider measurement from the initial uncompressed bundle check.
 
-1. Install/run the Vercel CLI and sign in: `npx vercel@latest login`.
-2. From the repository, deploy the prepared directory to a preview: `npx vercel@latest --cwd dist/vercel-ready`. Select a personal Hobby project and FastAPI; the build script is already defined in the deployment pyproject.
-3. Confirm Fluid Compute/Large Functions availability. For an older project, set `VERCEL_SUPPORT_LARGE_FUNCTIONS=1` in its project environment and redeploy. Do not accept a paid upgrade as a workaround without a separate decision.
-4. Inspect the build result, native Linux dependencies, final function bundle size, cold-start time and memory. Open the preview and analyze an invented message with every model. A successful `/api/health` alone is insufficient.
-5. Once the preview passes, publish with `npx vercel@latest --prod --cwd dist/vercel-ready`, confirm the production URL works for an unauthenticated visitor and put that verified URL in the submission links. Preview protection may require the owner to sign in; it is not the public submission link.
+For later updates, create a fresh package from a clean, reviewed commit and retain the existing project configuration:
 
-No model weights or thresholds should be altered to make a hosting test pass. A Linux/cloud smoke test may differ slightly numerically from Windows; validate decisions and investigate material differences without tuning on the final reserve. If the free account does not support the required large bundle or memory, report that limitation before changing provider or reducing model coverage.
+```sh
+uv run --frozen --extra pretrained --extra demo python scripts/prepare_vercel.py --output dist/vercel-next
+vercel deploy --cwd dist/vercel-next --project phishguard --scope liorma6s-projects --yes --logs
+```
+
+Check the protected preview with all four models. Then publish the same reviewed package:
+
+```sh
+vercel deploy --cwd dist/vercel-next --project phishguard --scope liorma6s-projects --prod --yes --logs
+```
+
+Use the returned production alias, currently [phishguard-delta-hazel.vercel.app](https://phishguard-delta-hazel.vercel.app). Preview/owner-scoped URLs can still require Vercel authentication; their protection was retained. The public alias was checked separately without credentials. Git pushes alone do not deploy: the allowlisted package includes local artifacts that are intentionally absent from Git. The production package is `dist/vercel-production-20261128`; it is not a source archive for public Git.
+
+No model weights or thresholds were altered. Public Linux predictions agreed with Windows decisions, identity, thresholds, token handling and evidence. The maximum observed score difference was about 0.000000373, within the predeclared compatibility tolerance of 0.00001. The final reserve was not reopened or rescored.
 
 ## Executed checks
 
-- The complete 372-test suite passed using the same pytest entrypoint as GitHub CI, including 15 HTTP tests and three packaging tests for private-file exclusion, changed-artifact rejection and destination preservation.
+- The complete 375-test suite passed in 45.08 seconds using the same pytest entrypoint as GitHub CI, including 15 HTTP tests and six packaging/build checks. The latter cover private-file exclusion, changed-artifact rejection, destination preservation, provider metadata, source/model corruption and path escape. One dependency deprecation warning remains.
 - A real local staged build downloaded and verified the pinned public model. The package excludes research email and preserves required original artifact hashes.
 - Twelve real HTTP comparisons (three invented fixtures per model) matched the original local service exactly for scores, decisions, thresholds, model identity, token/truncation reports and evidence. This is compatibility evidence, not a new model-quality result.
 - Desktop/mobile browser checks covered four choices, real inference, clear, length errors, absent horizontal overflow, no JavaScript errors and no external requests. [Recorded checks](reports/hosting-checks.json).
-- Cloud deployment, Vercel Linux runtime, cloud memory/cold starts, account quotas and a public URL remain unverified. No account credentials were found in the standard local Vercel CLI locations; no remote project was created.
+- A protected preview returned real predictions for all four models through the browser. Public production then passed twelve HTTP comparisons and invalid/oversized/cross-origin request checks. Four attempted model/manifest/environment routes returned 404. The public page, API and models work without Vercel login.
+- These checks do not measure sustained load, an independent cloud peak-memory figure, cold-start distribution or future free-plan capacity. Request timings are individual observations, not service guarantees. The application has no database or saved email history.
 
 ![Actual staged web frontend with an invented message](../assets/hosting-desktop.png)

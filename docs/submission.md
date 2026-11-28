@@ -7,13 +7,13 @@ All twelve implementation milestones (0-9 and checkpoints 4a/4b) are complete at
 | Item | Canonical source | Prepared local export |
 | --- | --- | --- |
 | One-page summary | [One Pager](one-pager.md) | PhishGuard-One-Pager.docx and .pdf |
-| Eight-chapter project book | [Project book](project-book.md) | PhishGuard-Project-Book.docx and .pdf, revision 2.5 |
+| Eight-chapter project book | [Project book](project-book.md) | PhishGuard-Project-Book.docx and .pdf, revision 2.6 |
 | Final protocol and comparative report | [Final evaluation](final-evaluation.md) | Included in the book and slides |
 | Machine-readable evidence | [Results](reports/final-evaluation.json), [verification](reports/final-verification.json), [review](reports/final-review.json) | Text-free aggregates; raw messages remain private |
 | Presentation and speaker notes | [Slide content and notes](presentation.md), [builder](../scripts/build_presentation.py) | PhishGuard-Final-Presentation.pptx, .html and .pdf |
 | Illustrated project poster | [Poster and content reference](poster.md) | PhishGuard-Poster.png and one-page A4 .pdf |
 | Source and links handoff | [Coverage review](submission-review.md) and repository | PhishGuard-Code.zip and PhishGuard-Links.txt |
-| Web deployment target | [One-service guide](deployment.md), [local compatibility evidence](reports/hosting-checks.json) | Frontend/API/models prepared for Vercel; no verified public URL yet |
+| Public web demonstration | [One-service guide](deployment.md), [cloud evidence](reports/hosting-cloud-checks.json) | [PhishGuard on Vercel Hobby](https://phishguard-delta-hazel.vercel.app), all four models verified without visitor login |
 | Runnable demonstration | [Startup and privacy guide](demo.md) | Local four-model pasted-email interface |
 | Filled individual accounts | [Personal contribution record](personal-contribution-record.md) and book section 8.7 | PhishGuard-Personal-Contribution-Record.md; incorporated in the Word/PDF book |
 | Student learning and contribution record | [Calendar](learning-and-contributions.md), [editable evidence log](contribution-log.csv) | PhishGuard-Learning-and-Contributions.md and PhishGuard-Contribution-Log.csv |

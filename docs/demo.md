@@ -1,5 +1,7 @@
 # Local email demo
 
+For the deployed version, open [PhishGuard online](https://phishguard-delta-hazel.vercel.app). It serves the same four models from one Vercel project. Unlike the local interface described below, online analysis sends text to the hosting server; use nonsensitive examples. See the [deployment and privacy guide](deployment.md).
+
 The stage-8 Gradio interface accepts an optional subject and a required email body, then shows a model score, thresholded decision, exact model identity, input-length status and evidence with limitations. It supports the preserved baseline v2, original BERT-Tiny, augmentation-trained BERT and pretrained DistilBERT. Original BERT is the initial view for continuity, not an empirically selected winner.
 
 ## Start and stop

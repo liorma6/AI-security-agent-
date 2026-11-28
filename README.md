@@ -21,7 +21,9 @@ The first command creates an isolated `.venv` and installs versions recorded in 
 
 ## Deploy the frontend and API together
 
-A separate FastAPI web entrypoint and responsive frontend are prepared for one Vercel Hobby project, with all four unchanged models inside the deployment. Local HTTP/browser checks pass; **a cloud build and public URL have not yet been verified**. The target requires Vercel's Large Functions beta and remains subject to free-plan quotas.
+**Live demo: [PhishGuard](https://phishguard-delta-hazel.vercel.app).** Choose a model, use the invented example or paste nonsensitive English email text, then select **Analyze email**. No login or installation is required. Submitted text is processed on the server and is not saved by PhishGuard.
+
+One Vercel Hobby project serves the responsive frontend, FastAPI API and all four unchanged models. The public Linux deployment passed twelve inference comparisons and API/privacy checks. It uses Vercel's Large Functions beta and remains subject to free-plan quotas; the first analysis on a new instance can take longer while models load.
 
 From this repository with the reviewed local models restored:
 

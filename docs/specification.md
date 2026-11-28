@@ -16,4 +16,6 @@ Revision 2.3 records completion of the privately supplied student-ID fields in l
 
 Revision 2.4 incorporates the [filled personal contribution and learning accounts](personal-contribution-record.md) in book section 8.7 and populates the monthly evidence log. Reported personal activity, completed project artifacts and future student reviews are distinguished.
 
-Revision 2.5 adds the [single-service Vercel target](deployment.md), implemented FastAPI/HTML interface, cloud threat boundary and local compatibility evidence. The original research implementation and model artifacts remain preserved. An actual cloud deployment and public link are pending.
+Revision 2.5 added the [single-service Vercel target](deployment.md), implemented FastAPI/HTML interface, cloud threat boundary and local compatibility evidence. The original research implementation and model artifacts remain preserved.
+
+Revision 2.6 records successful Vercel Hobby publication, the verified [public demo](https://phishguard-delta-hazel.vercel.app), 375 passing tests, build compatibility fixes and twelve public-cloud inference comparisons. The final reserve, model weights and thresholds were not changed. See the [cloud verification record](reports/hosting-cloud-checks.json).
