@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "app.py": {
+      "maxDuration": 120,
+      "includeFiles": "{models/**,artifacts/pretrained-real-selection-v1/**,data/manifests/**,src/**}",
+      "excludeFiles": "{.venv/**,__pycache__/**,tests/**,*.log}"
+    }
+  }
+}

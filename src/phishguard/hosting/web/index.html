@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare four preserved phishing classifiers in a research demonstration.">
+  <title>PhishGuard | Email research demo</title>
+  <link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><div class="brand"><span class="mark" aria-hidden="true">P</span> PhishGuard
+      <span class="badge">RESEARCH DEMO</span></div>
+      <p class="eyebrow">FOUR MODELS. ONE MESSAGE.</p>
+      <h1>A closer look at<br>suspicious email.</h1>
+      <p class="intro">Compare what our classifiers see. Read each prediction alongside its evidence,
+        threshold and limitations.</p>
+    </header>
+    <div class="workspace">
+      <form id="analysis-form">
+        <div class="step"><span>01</span><h2>Your message</h2></div>
+        <label for="model">Choose a model</label>
+        <select id="model" name="model" disabled><option>Loading models...</option></select>
+        <p class="hint">Original BERT is the starting view, not a claim that it is best.</p>
+        <label for="subject">Subject <span class="optional">(optional)</span></label>
+        <input id="subject" name="subject" placeholder="Email subject" autocomplete="off" maxlength="20000">
+        <label for="body">Email body</label>
+        <textarea id="body" name="body" rows="11" placeholder="Paste an English email here. Use an invented or public example without personal information." maxlength="20000" required></textarea>
+        <div class="input-meta"><span>English text only</span><span id="counter">0 / 20,000 characters</span></div>
+        <div class="actions"><button id="analyze" type="submit" disabled>Analyze email <span aria-hidden="true">&#8594;</span></button>
+          <button id="clear" class="secondary" type="button">Clear</button></div>
+        <button id="example" class="example" type="button">Try an invented meeting reminder</button>
+      </form>
+      <section class="results-column" aria-label="Analysis result">
+        <div class="step"><span>02</span><h2>Model assessment</h2></div>
+        <div id="result" aria-live="polite" aria-atomic="true"></div>
+        <p class="hint">A score is not a calibrated probability. A low score does not establish safety.</p>
+      </section>
+    </div>
+    <aside class="privacy"><strong>Use nonsensitive examples.</strong> Text is sent to the server hosting this demo
+      for analysis. PhishGuard does not save submissions, open links, send email or call an external model API.
+      The hosting provider handles request metadata. Text exists in browser/server memory during use;
+      Clear resets the display and does not guarantee secure memory erasure.</aside>
+    <footer><div><strong>PhishGuard</strong><span>Academic research prototype, not a mail-security service.</span></div>
+      <p>Lior Mashaich &amp; Sharon Elimelech<br>HIT &middot; AB- Ai Security &middot; Supervisor: Zimon Roi</p></footer>
+  </main>
+</body>
+</html>

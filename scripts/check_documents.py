@@ -33,7 +33,7 @@ def main() -> int:
             "uv.lock",
         )
     ]
-    for directory in ("docs", "scripts", ".github", "src", "tests", "data/manifests"):
+    for directory in ("docs", "scripts", "deploy", ".github", "src", "tests", "data/manifests"):
         paths.extend(
             path
             for path in (ROOT / directory).rglob("*")

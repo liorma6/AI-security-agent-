@@ -1,6 +1,6 @@
 # PhishGuard - Project Book
 
-Revision 2.4 - November 28, 2026 - Final specification with filled personal contribution and learning accounts
+Revision 2.5 - November 28, 2026 - Final specification with a single-service web deployment target
 
 Team: **Lior Mashaich and Sharon Elimelech**.
 
@@ -8,7 +8,7 @@ Supervisor: **Zimon Roi**. Institution: **HIT**. Course: **AB- Ai Security**.
 
 Document purpose: current system specification and final project book. The eight required chapters incorporate implemented behavior, acceptance evidence and the chronology of the PhishGuard experiments. The product scope follows Project2_PhishGuard.docx; submission coverage follows the student's November 17 checklist.
 
-Status: STAGE 9 COMPLETED AT IMPLEMENTED SCOPE. All twelve milestones (0-9 plus 4a/4b) are implemented and checked. The final protocol was committed before all 703 reserve messages were scored, and the complete evaluation was reproduced without changing existing models or thresholds. English final reports, demo/reproduction instructions and presentation materials are prepared. Student review and course submission remain human responsibilities.
+Status: STAGE 9 COMPLETED AT IMPLEMENTED SCOPE. All twelve milestones (0-9 plus 4a/4b) are implemented and checked. The final protocol was committed before all 703 reserve messages were scored, and the complete evaluation was reproduced without changing existing models or thresholds. English final reports, demo/reproduction instructions and presentation materials are prepared. A subsequent single-service web deployment target is implemented and locally checked; a cloud build and public URL remain unverified. Student review and course submission remain human responsibilities.
 
 Chronology: stage-specific descriptions below record what was known at that stage. Statements that the reserve was unscored describe stages 4a-8; chapter 6.11 records its first scoring in stage 9. It is now consumed evaluation evidence, never a new training or tuning set.
 
@@ -212,9 +212,9 @@ The separate `compare select` command reads only 745 validation messages to free
 
 ### 3.15 Users, scope and operating assumptions
 
-The primary user is a student, examiner or local analyst who pastes an English email into the demo. A research operator uses the separate CLI to prepare data, fit models and reproduce evaluations. These are workflow roles, not account types: the current system has no login, user database or administrator console. It operates on one local computer and binds to loopback. Reviewed artifacts must already exist for the selected model.
+The primary user is a student, examiner or local analyst who pastes an English email into the demo. A research operator uses the separate CLI to prepare data, fit models and reproduce evaluations. These are workflow roles, not account types: the current system has no login, user database or administrator console. The original Gradio interface operates locally on loopback. A separate FastAPI/HTML interface supports a hosted deployment target, as described in section 3.19. Reviewed artifacts must exist in the local or deployed runtime for the selected model.
 
-In scope: subject/body text classification, four allowlisted model choices, score/threshold/identity display, explicit length handling, grounded evidence, offline training and bounded research perturbations. Out of scope: mailbox ingestion, automated blocking or sending, live sender authentication, URL/attachment inspection, multilingual guarantees, public multiuser hosting and autonomous remediation. The score supports interpretation; it does not establish that an email is safe. No API key or paid inference service is required after setup.
+In scope: subject/body text classification, four allowlisted model choices, score/threshold/identity display, explicit length handling, grounded evidence, offline training and bounded research perturbations. Out of scope: mailbox ingestion, automated blocking or sending, live sender authentication, URL/attachment inspection, multilingual guarantees, production-scale mail security and autonomous remediation. A small public research demo is a deployment target, with its cloud verification still pending. The score supports interpretation; it does not establish that an email is safe. No API key or paid inference service is required after setup.
 
 ### 3.16 Formal use cases and screen states
 
@@ -257,6 +257,16 @@ The data model is file-based; the sample project's relational database schema do
 | PG10 / reporting | Frozen final evaluation, project book and PowerPoint | [Final report](final-evaluation.md), charts, screenshots, explicit requirements slides and speaker notes |
 | Added submission checklist | One-page summary and supporting deliverables | [One Pager](one-pager.md), [submission coverage audit](submission-review.md), poster and source archive |
 
+### 3.19 Single-service hosted inference extension
+
+The November 28 extension adds a responsive HTML/CSS/JavaScript frontend and a stateless FastAPI API intended for one Vercel Hobby deployment. The original Gradio implementation is preserved. Both interfaces call the existing DemoService and model adapters with unchanged weights, preprocessing, thresholds, token limits and explanatory evidence. No model was retrained or selected from new test results.
+
+One deployment serves the page, two browser assets, model metadata, process health and POST /api/analyze. Only inference is exposed; training, datasets and research evaluation stay offline. The API bounds request bodies at 262,144 bytes, reuses the 20,000-character email contract, rejects cross-origin browser calls, escapes result evidence and accepts one inference at a time per process. Busy calls receive 429; unavailable models receive a sanitized 503. Responses are not cached, and neither raw email nor exception details are deliberately logged by the application. The page discloses server-side processing and the hosting provider's metadata boundary.
+
+The deployment packager verifies required original artifacts and existing inference code against the final freeze, except the already-updated package-version metadata checked against current Git. It creates a new allowlisted upload directory with approximately 39.3 MB of source and local-model artifacts. The pinned 263.4 MB public pretrained model downloads during the build and is verified before deployment. All inference models then reside in the same service. No database, external inference API or separate frontend/backend host is required.
+
+Vercel is a candidate because its FastAPI runtime and Large Functions beta support this packaging approach. The free plan has resource and usage limits; cloud build success, Linux compatibility, memory/cold starts and a public URL remain unverified. Cloudflare Workers Free is not selected for the unchanged native Python stack because of its 128 MB memory and 10 ms CPU limits. See the [deployment guide](deployment.md) for current primary sources, the separate dependency lock and the pending publishing checks. [R24-R27]
+
 ## 4. STRIDE threat analysis
 
 This threat model covers the intended PhishGuard system. Stage 1 implements bounded, strict input validation and input-free public errors. Stage 2 adds pinned source/file integrity, frozen splits, lineage checks and controlled source-only downloading. Stage 3 adds train-only fitting, held-out threshold selection, numerical JSON model validation, artifact digest checks and input-private prediction. Stage 4 adds reviewed safetensors-only loading, explicit model labels, checked tokenizer reconstruction, token/batch limits and digest-bound validation decisions. Implemented controls are linked to the stage log and demo guide. Controls for a future shared/public deployment remain outside the current loopback-only scope. STRIDE provides six categories for analyzing system threats. The specific threats, priorities and controls below are design judgments for this project. [R11]
@@ -292,11 +302,24 @@ STRIDE does not replace the adversarial ML experiment. The perturbation harness 
 
 Residual risks include dataset bias, incomplete campaign grouping, novel attack styles, attribution limitations, poisoning that escapes provenance checks and false confidence in a score. A successful defense experiment supports claims only for the measured datasets, budgets and attack families. The demo provides decision support and does not automatically block mail or claim that a message is safe.
 
+### 4.3 Hosted inference trust boundary
+
+Public hosting adds an Internet-to-provider boundary. The following controls are implemented in the new HTTP entrypoint; cloud operation has not yet been tested.
+
+| STRIDE category | Hosted-demo concern | Control and residual limit |
+| --- | --- | --- |
+| Spoofing | A visitor mistakes the public demo for an authenticated mail-security service. | Research labeling and fixed model identity; no user authentication or sender verification is claimed. |
+| Tampering | A changed model or upload package changes predictions. | Original artifact digests, pinned build download and existing model validation; no arbitrary model path or upload endpoint. |
+| Repudiation | Submitted text would become sensitive audit data. | No email retention or personal activity audit is provided; provider request metadata is a separate boundary. |
+| Information disclosure | Requests, errors or static routes expose mail or model files. | JSON-only input, redacted errors, no-store responses, allowlisted assets and no artifact routes; hosting-provider handling still applies. |
+| Denial of service | Repeated inference exhausts memory, CPU or the free quota. | One in-flight inference per process, 429 on contention, input/body limits and configured duration; no distributed rate limiter or uptime guarantee. |
+| Elevation of privilege | Submitted markup, links or model parameters cause code execution or file access. | Inert text, escaped markup, restrictive CSP, four-model allowlist and no training/remote-model endpoint. |
+
 ## 5. Unit tests
 
 ### 5.1 Current verification status
 
-The repository contains the specification, contracts, dataset pipeline, classical baseline, pretrained comparison and generalization audit. The automated suite contains 354 tests: 80 foundation, 44 dataset, 51 baseline, 26 pretrained, 26 audit, 22 refresh, 18 fine-tuning, 25 evasion, 18 defense, four current-comparison, 26 demo and 14 final-evaluation checks. The stage log records the executed local, installed-package and CI outcomes. They cover synthetic fixtures, input limits, malformed JSON, provenance, mappings, score/threshold consistency, grouping, leakage, artifact integrity and private errors. Audit tests add MIME/HTML extraction, unsafe archives, deterministic English filtering, broader similarity checked against brute force, exclusion of relatives of every internal split, fixed model/threshold enforcement and evaluation with the reserve file absent and model fitting disabled. Documentation checks cover English content, links, tables, chapters and diagrams. The [stage log](stage-log.md) records verification and CI evidence.
+The repository contains the specification, contracts, dataset pipeline, classical baseline, pretrained comparison and generalization audit. The original research suite contains 354 tests: 80 foundation, 44 dataset, 51 baseline, 26 pretrained, 26 audit, 22 refresh, 18 fine-tuning, 25 evasion, 18 defense, four current-comparison, 26 demo and 14 final-evaluation checks. The stage log records the executed local, installed-package and CI outcomes. They cover synthetic fixtures, input limits, malformed JSON, provenance, mappings, score/threshold consistency, grouping, leakage, artifact integrity and private errors. Audit tests add MIME/HTML extraction, unsafe archives, deterministic English filtering, broader similarity checked against brute force, exclusion of relatives of every internal split, fixed model/threshold enforcement and evaluation with the reserve file absent and model fitting disabled. Documentation checks cover English content, links, tables, chapters and diagrams. The [stage log](stage-log.md) records verification and CI evidence.
 
 Baseline tests cover train-only vocabulary/IDF fitting, threshold selection, exact metric counts, non-convergence, leakage, JSON model integrity, save/load numerical agreement and private predictions. Measured research-corpus results appear in chapter 6 and the linked reports. Passing tests and measured benchmark accuracy are distinct evidence.
 
@@ -334,6 +357,12 @@ For U10, a fixture with TP=3, FP=1, TN=4 and FN=2 must produce accuracy 0.7, pre
 Implemented a tiny train/save/load/predict/evaluate cycle on invented fixtures. Numerical round-trip agreement is checked within 1e-12. An independent full-corpus retraining produced identical model, manifest and test-prediction bytes; confusion counts were separately recomputed. Student review of fixtures remains open. Stage 4 adds frozen external-checkpoint loading, complete validation/test runs, independent count reconstruction and reload/repeatability checks on invented messages. CI uses a tiny random local transformer and never downloads research weights. Stage 5 adds full same-seed fine-tuning reproduction and independent benchmark recounts. Stage 6 adds full bank/scoring reproduction and independent attack-budget/ASR recounts. Stage 7 adds complete augmentation/training/scoring reproduction and independent fixed/fresh comparison recounts. Stage 8 adds actual desktop/mobile browser checks with all four models; stage 9 adds two full reserve runs, independent counts and preserved-file verification without fitting.
 
 Stage 4a independently repeated external preparation and scoring: prepared files/manifests and prediction bytes were identical. Independent confusion counts agreed, model bytes remained unchanged, and no reserve IDs appeared in scored predictions. The reserve was hashed without parsing for integrity verification. Keep unit-test pass counts separate from model-quality measurements. A passing test suite cannot establish that the detector generalizes to real mail.
+
+### 5.4 Web deployment verification
+
+The full 369-test suite passed after adding fifteen HTTP tests; three further packaging tests also passed. New checks cover malformed/private inputs, body/content-type limits, unavailable-model redaction, cross-origin rejection, response security headers, no file-serving routes, concurrent-request admission/recovery, private-file exclusion, frozen-artifact mismatch and preservation of existing destinations. The exact commands and scope are recorded in the stage log.
+
+Twelve real HTTP comparisons used three invented fixtures with each of the four preserved models. Scores, decisions, thresholds, model identities, token/truncation details and evidence matched the original local service exactly. A real staged build downloaded and verified the pinned public model. Desktop/mobile Chromium checks exercised the new page, real inference, clear, length errors and absence of overflow, external requests or JavaScript errors. These are Windows/local compatibility checks, not new research-cohort evaluation or proof of Vercel runtime compatibility. See [deployment evidence](reports/hosting-checks.json).
 
 ## 6. Summary and conclusions
 
@@ -678,6 +707,19 @@ The following images are actual desktop and mobile Chromium captures from the re
 
 ![Actual mobile demo in the empty ready state](../assets/demo-mobile.png)
 
+### 7.6 Single-service web deployment architecture
+
+| Component | Responsibility and boundary |
+| --- | --- |
+| Visitor browser | Responsive page and same-origin fetch requests; no model fitting or email persistence |
+| Vercel HTTPS boundary | Target host for the page, assets and one FastAPI function; account quotas and metadata are provider-managed |
+| FastAPI entrypoint | Fixed routes, request validation, body limits, per-process inference admission and redacted JSON/HTML responses |
+| Existing DemoService | Original model loading, inference, thresholds and escaped evidence; shared with the preserved Gradio demo |
+| Bundled artifacts | Original local models and the pinned pretrained model, with fixed selection references; no raw research email |
+| Build preparation | Separate locked runtime, allowlisted upload and digest-verified public-model fetch before serving visitors |
+
+Request flow: browser -> HTTPS -> FastAPI -> existing DemoService -> selected bundled model -> JSON evidence -> browser. This is a single deployable inference service, not multiple independently hosted microservices. Training and final evaluation remain offline. The architecture is implemented and checked locally; Vercel deployment and an unauthenticated public-link check remain pending. Actual new-interface screenshots and the full publishing procedure are in the [deployment guide](deployment.md).
+
 ## 8. Work plan
 
 ### 8.1 Reporting rules and equal allocation
@@ -922,7 +964,13 @@ Each package retains five responsibility units per student. Fifty units each mea
 
 These accounts are also provided in the [individual record](personal-contribution-record.md). The monthly CSV preserves the difference between existing project output, reported personal activity and future review. Exact hours and personal peer-review completion remain unreported.
 
-### 8.8 References and assignment provenance
+### 8.8 Web deployment follow-up
+
+At the student's request on November 28, prepared the single-service Vercel target, responsive frontend, API, locked deployment dependencies, allowlisted packaging and verification. This is a delivery extension after the twelve completed research milestones, not a new model-training experiment. Existing student responsibility remains balanced: Lior Mashaich owns frontend/integration and packaging walkthroughs; Sharon Elimelech owns API privacy/validation checks and deployment-evidence review. This assigns review responsibility without claiming unreported personal execution.
+
+Completed locally: code, unit/packaging checks, pinned build download, four-model parity and browser checks. Remaining: authenticated Hobby project, cloud build and resource checks, preview verification, public production deployment and insertion of the verified URL into submission links. No cloud success or published URL is claimed before those steps run.
+
+### 8.9 References and assignment provenance
 
 The primary course reference is the student-supplied Project2_PhishGuard.docx, titled Project 2 - PhishGuard: AI Phishing Detection & Adversarial Robustness. The eight-chapter structure and reported learning topics follow the course-book checklist supplied by the student. External references support definitions and methods; project-specific threats, limits and allocations are design choices. The assignment document is retained locally as the course reference.
 
@@ -957,3 +1005,8 @@ The primary course reference is the student-supplied Project2_PhishGuard.docx, t
 
 - [R22 - Gradio Blocks and launch controls](https://gradio.app/docs/gradio/blocks)
 - [R23 - Gradio file-access controls](https://gradio.app/guides/file-access)
+
+- [R24 - Vercel FastAPI deployment and build scripts](https://vercel.com/docs/frameworks/backend/fastapi)
+- [R25 - Vercel function limits and Large Functions beta](https://vercel.com/docs/functions/limitations)
+- [R26 - Vercel Hobby plan and source upload limits](https://vercel.com/docs/plans/hobby)
+- [R27 - Cloudflare Workers platform limits](https://developers.cloudflare.com/workers/platform/limits/)

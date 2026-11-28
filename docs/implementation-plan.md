@@ -1,8 +1,8 @@
 # PhishGuard implementation plan
 
-Updated November 17, 2026. The [project book](project-book.md) defines the course scope, requirements, research protocol and equal Lior Mashaich/Sharon Elimelech ownership. The [stage log](stage-log.md) records completed work and actual checks.
+Updated November 28, 2026. The [project book](project-book.md) defines the course scope, requirements, research protocol and equal Lior Mashaich/Sharon Elimelech ownership. The [stage log](stage-log.md) records completed work and actual checks.
 
-All twelve milestones (stages 0-9 plus checkpoints 4a/4b) are complete at their stated implementation scope. Stage 9 froze and pushed the protocol before scoring the 703-message reserve, repeated the full run without changing models or thresholds, and prepared final reports and presentation materials. Individual student review, actual contribution records and course submission remain separate human actions. No further implementation stage is currently scheduled. The [November-July student calendar](learning-and-contributions.md) separately schedules personal study, code walkthroughs, peer review and submission preparation; it does not postpone the already completed implementation.
+All twelve milestones (stages 0-9 plus checkpoints 4a/4b) are complete at their stated implementation scope. Stage 9 froze and pushed the protocol before scoring the 703-message reserve, repeated the full run without changing models or thresholds, and prepared final reports and presentation materials. Individual student review, actual contribution records and course submission remain separate human actions. A subsequent web-deployment extension is implemented and locally verified; authenticated cloud publishing remains pending. The [November-July student calendar](learning-and-contributions.md) separately schedules personal study, code walkthroughs, peer review and submission preparation; it does not postpone the already completed implementation.
 
 ## Stages and acceptance criteria
 
@@ -117,3 +117,7 @@ The final documentation handoff also follows the supplied One Pager and PowerPoi
 ## Personal record update - November 28, 2026
 
 Completed the written [individual contribution accounts](personal-contribution-record.md) for both students across W01-W10 and populated all eighteen monthly log entries. Recorded the user-reported shared foundation study and Lior Mashaich's conversation-supported project direction. Named code responsibilities remain assigned ownership rather than an invented claim of personal authorship. December-July reviews remain future activities. The book is revision 2.4; this is a documentation update with no new research stage.
+
+## Single-service deployment extension - November 28, 2026
+
+Prepared one Vercel project for the responsive frontend, FastAPI API and four preserved models. Separate deployment dependencies and allowlisted packaging preserve the research environment and artifacts. Local API parity, browser checks and packaging checks passed. Cloud/Linux compatibility, Hobby beta eligibility, resource behavior and a public URL are still unverified. Lior Mashaich retains integration/packaging responsibility and Sharon Elimelech validation/privacy/evidence responsibility; no additional individual execution is inferred. See the [deployment guide](deployment.md).

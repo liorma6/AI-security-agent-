@@ -15,3 +15,5 @@ Revision 2.2 records alignment with the supplied Word and PowerPoint course temp
 Revision 2.3 records completion of the privately supplied student-ID fields in local submission exports. The identifiers remain outside the public repository; the template content and research results are unchanged.
 
 Revision 2.4 incorporates the [filled personal contribution and learning accounts](personal-contribution-record.md) in book section 8.7 and populates the monthly evidence log. Reported personal activity, completed project artifacts and future student reviews are distinguished.
+
+Revision 2.5 adds the [single-service Vercel target](deployment.md), implemented FastAPI/HTML interface, cloud threat boundary and local compatibility evidence. The original research implementation and model artifacts remain preserved. An actual cloud deployment and public link are pending.

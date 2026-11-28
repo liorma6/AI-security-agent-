@@ -19,6 +19,18 @@ uv run --frozen phishguard --version
 
 The first command creates an isolated `.venv` and installs versions recorded in `uv.lock`. Installation needs package downloads; subsequent validation is local and needs no account, API key, database or model download. To select Python 3.11 explicitly, add `--python 3.11` to both `uv sync` and `uv run`.
 
+## Deploy the frontend and API together
+
+A separate FastAPI web entrypoint and responsive frontend are prepared for one Vercel Hobby project, with all four unchanged models inside the deployment. Local HTTP/browser checks pass; **a cloud build and public URL have not yet been verified**. The target requires Vercel's Large Functions beta and remains subject to free-plan quotas.
+
+From this repository with the reviewed local models restored:
+
+```sh
+uv run --frozen --extra pretrained --extra demo python scripts/prepare_vercel.py --output dist/vercel-ready
+```
+
+The packager creates a new allowlisted upload directory, omits research emails and credentials, and verifies the required original artifacts. It refuses an existing destination. The large public pretrained model is fetched and verified during the cloud build, then used locally by the function. See the [deployment guide](docs/deployment.md) for the one-service architecture, account-dependent publishing steps, privacy changes and verification limits. The local Gradio command below remains available.
+
 ## Run the local demo
 
 With the reviewed model artifacts prepared using the guides below:

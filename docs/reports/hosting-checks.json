@@ -1,0 +1,130 @@
+{
+  "checked_on": "2026-11-28",
+  "environment": "Windows Python 3.13; local staged web deployment",
+  "cohort": "Three invented fixtures only; no training or evaluation dataset access",
+  "comparisons": [
+    {
+      "model": "finetuned",
+      "fixture": "meeting",
+      "parity": "exact",
+      "threshold": 0.69,
+      "truncated": false,
+      "request_seconds": 5.779
+    },
+    {
+      "model": "finetuned",
+      "fixture": "inert_markup",
+      "parity": "exact",
+      "threshold": 0.69,
+      "truncated": false,
+      "request_seconds": 0.01
+    },
+    {
+      "model": "finetuned",
+      "fixture": "long_text",
+      "parity": "exact",
+      "threshold": 0.69,
+      "truncated": true,
+      "request_seconds": 0.025
+    },
+    {
+      "model": "baseline_v2",
+      "fixture": "meeting",
+      "parity": "exact",
+      "threshold": 0.31,
+      "truncated": false,
+      "request_seconds": 0.232
+    },
+    {
+      "model": "baseline_v2",
+      "fixture": "inert_markup",
+      "parity": "exact",
+      "threshold": 0.31,
+      "truncated": false,
+      "request_seconds": 0.045
+    },
+    {
+      "model": "baseline_v2",
+      "fixture": "long_text",
+      "parity": "exact",
+      "threshold": 0.31,
+      "truncated": false,
+      "request_seconds": 0.049
+    },
+    {
+      "model": "defended",
+      "fixture": "meeting",
+      "parity": "exact",
+      "threshold": 0.07,
+      "truncated": false,
+      "request_seconds": 0.211
+    },
+    {
+      "model": "defended",
+      "fixture": "inert_markup",
+      "parity": "exact",
+      "threshold": 0.07,
+      "truncated": false,
+      "request_seconds": 0.012
+    },
+    {
+      "model": "defended",
+      "fixture": "long_text",
+      "parity": "exact",
+      "threshold": 0.07,
+      "truncated": true,
+      "request_seconds": 0.028
+    },
+    {
+      "model": "pretrained",
+      "fixture": "meeting",
+      "parity": "exact",
+      "threshold": 0.45,
+      "truncated": false,
+      "request_seconds": 0.505
+    },
+    {
+      "model": "pretrained",
+      "fixture": "inert_markup",
+      "parity": "exact",
+      "threshold": 0.45,
+      "truncated": false,
+      "request_seconds": 0.063
+    },
+    {
+      "model": "pretrained",
+      "fixture": "long_text",
+      "parity": "exact",
+      "threshold": 0.45,
+      "truncated": true,
+      "request_seconds": 0.726
+    }
+  ],
+  "four_model_parity": "passed",
+  "private_file_routes": "not exposed",
+  "cloud_deployment": "not yet performed",
+  "test_scope": "Software compatibility; not model-quality evaluation",
+  "browser": {
+    "desktop": "1440x1100",
+    "mobile": "390x844",
+    "modelChoices": 4,
+    "realInference": "passed",
+    "clear": "passed",
+    "clientLengthValidation": "passed",
+    "horizontalOverflow": false,
+    "pageErrors": [],
+    "externalRequests": [],
+    "scope": "Local staged app; not a cloud deployment"
+  },
+  "tests": {
+    "application_suite_passed": 369,
+    "additional_packaging_tests_passed": 3
+  },
+  "provider_documentation_checked_on": "2026-11-28",
+  "prepared_upload_bytes_at_first_check": 39240805,
+  "resource_observation": {
+    "platform": "Windows local staged server after all four models and long invented text",
+    "peak_working_set_mib": 710.28,
+    "limit_comparison": "Below 2 GiB on this machine; Vercel Linux memory is not measured"
+  }
+}

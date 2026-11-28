@@ -39,3 +39,7 @@ The demo treats input as inert text and escapes feature/explanation output. It h
 PhishGuard does not persist submitted email or log it in its own handlers. Text exists in the browser and transient server/queue memory; Clear removes the displayed fields/result, not guaranteed memory erasure. Browser extensions, developer tools and operating-system memory are outside this guarantee. Use nonsensitive synthetic/public examples. Model failures use fixed messages without raw exception content.
 
 Tests cover validation-before-load, exact length boundaries, allowlisted models, preserved thresholds, unavailable artifacts, private error messages, escaped output, signed feature contributions, truncation, queue/event configuration and upload/body limits. Actual browser checks exercise all four local models, empty input, HTML-like input, clear/reset and desktop/mobile layouts. Full-corpus model comparison is separate from software-test success. See [Gradio Blocks documentation](https://gradio.app/docs/gradio/blocks) and [file-access documentation](https://gradio.app/guides/file-access) for the framework controls.
+
+## Optional hosted interface
+
+The November 28 [single-service web extension](deployment.md) adds a separate FastAPI/HTML entrypoint for Vercel. It reuses the same DemoService, models and thresholds. This guide still describes the preserved local Gradio interface; its local-only privacy statement must not be applied to visitors using the hosted interface. Cloud publishing is pending.
