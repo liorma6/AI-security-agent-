@@ -234,7 +234,7 @@ No raw research emails or model checkpoints are included in Git. The internal sy
 
 ## Team
 
-Lior Mashaich and Sharon Elimelech share planned responsibility equally. The project book and [November-July learning/contribution register](docs/learning-and-contributions.md) record equal assigned responsibility, the reported two-week study and the format for actual personal evidence.
+Lior Mashaich and Sharon Elimelech share planned responsibility equally. The project book and [November-July learning/contribution register](docs/learning-and-contributions.md) record equal assigned responsibility and the reported two-week study. The [filled individual accounts](docs/personal-contribution-record.md) connect each assigned area to existing code, learning notes and verification, while distinguishing reported personal activity from planned review.
 
 Supervisor: Zimon Roi. Institution: HIT. Course: AB- Ai Security.
 

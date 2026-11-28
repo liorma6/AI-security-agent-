@@ -13,3 +13,5 @@ Revision 2.1 adds the confirmed November 2026-July 2027 [student learning and co
 Revision 2.2 records alignment with the supplied Word and PowerPoint course templates, including required sections, institutional design, Calibri, progress comparison and pending private student-ID fields. See [template compliance](template-compliance.md).
 
 Revision 2.3 records completion of the privately supplied student-ID fields in local submission exports. The identifiers remain outside the public repository; the template content and research results are unchanged.
+
+Revision 2.4 incorporates the [filled personal contribution and learning accounts](personal-contribution-record.md) in book section 8.7 and populates the monthly evidence log. Reported personal activity, completed project artifacts and future student reviews are distinguished.

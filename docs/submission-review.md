@@ -22,3 +22,7 @@ Reviewed November 17, 2026 against the supplied One Pager, specification and Pow
 The requested summary, specification and presentation are prepared for student review. This review does not assert supervisor approval, completed personal authorship or actual course submission. Figures retain source/label limitations, and no research model or threshold is changed to improve the displayed results. The PNG/SVG plots are built from the frozen reports by [the visual builder](../scripts/build_submission_visuals.py).
 
 The later supplied Word and PowerPoint templates supersede the earlier example-based formatting. The One Pager now uses the actual thirteen-box template; the 27-slide PowerPoint follows its required topics, institutional design, Calibri font, title/subtitle sizes and palette. [Template compliance](template-compliance.md) records the exact mapping, private ID gap and verification scope.
+
+## Filled personal accounts - November 28, 2026
+
+Book revision 2.4 includes ten detailed role-based accounts for each student, project artifacts, learning notes and historical verification references. The eighteen monthly log entries are populated, with explicit status for unreported personal fields. The record includes conversation-supported project direction and the reported shared two-week study. Individual code authorship, completed peer reviews and future-month execution are not inferred from the existence of the artifacts. The learning calendar and equal 50-unit allocation are unchanged.

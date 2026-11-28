@@ -110,6 +110,10 @@ Completed the additional One Pager and strengthened the specification and PowerP
 
 ## November-July student calendar
 
-The detailed [learning and contribution register](learning-and-contributions.md) and [editable personal log](contribution-log.csv) map W01-W02 to November and W03-W10 to December-July. The student confirmed November 2026-July 2027 as the planning period. Each student has 50 responsibility units, nine monthly personal deliverables and five foundation review leads. Actual dates, evidence and peer reviews remain blank until reported. The recorded November implementation/experiment chronology and all frozen models remain unchanged.
+The detailed [learning and contribution register](learning-and-contributions.md) and [editable personal log](contribution-log.csv) map W01-W02 to November and W03-W10 to December-July. The student confirmed November 2026-July 2027 as the planning period. Each student has 50 responsibility units, nine monthly personal deliverables and five foundation review leads. The populated monthly log now includes existing outputs, role-based personal accounts, learning notes and check references; available personal evidence is recorded and unreported dates, hours and peer reviews are marked explicitly. The recorded November implementation/experiment chronology and all frozen models remain unchanged.
 
 The final documentation handoff also follows the supplied One Pager and PowerPoint course templates. The [coverage mapping](template-compliance.md) records the completed formatting/content changes and privately completed student-ID fields in the local exports. This does not add a model-development stage or change the equal responsibility allocation.
+
+## Personal record update - November 28, 2026
+
+Completed the written [individual contribution accounts](personal-contribution-record.md) for both students across W01-W10 and populated all eighteen monthly log entries. Recorded the user-reported shared foundation study and Lior Mashaich's conversation-supported project direction. Named code responsibilities remain assigned ownership rather than an invented claim of personal authorship. December-July reviews remain future activities. The book is revision 2.4; this is a documentation update with no new research stage.

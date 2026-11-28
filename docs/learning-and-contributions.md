@@ -1,6 +1,6 @@
 # Learning and contribution register
 
-Updated November 17, 2026. Team: **Lior Mashaich and Sharon Elimelech**. Supervisor: **Zimon Roi**. Institution: **HIT**. Course: **AB- Ai Security**.
+Updated November 28, 2026. Team: **Lior Mashaich and Sharon Elimelech**. Supervisor: **Zimon Roi**. Institution: **HIT**. Course: **AB- Ai Security**.
 
 ## Period and current evidence
 
@@ -13,7 +13,7 @@ The implementation, experiments and prepared submission documents already exist 
 | [Book section 1.1 and section 8.2](project-book.md) | A two-week crypto/TLS/AI learning period reported by the student; ten topic sessions organized with five review leads per student | Actual dates, individual notes and whether each proposed review session took place |
 | [Book section 8.3](project-book.md) and [implementation plan](implementation-plan.md) | Ten packages, each assigning five responsibility units to each student; 50 units each overall | Personal completion dates, actual effort and individual review evidence |
 | [Stage log](stage-log.md), source code and aggregate reports | Implemented AI-assisted software, executed checks and measured project results | An independent attribution of each code change or review to either student |
-| This register and [editable contribution log](contribution-log.csv) | An explicit November-July schedule, individual deliverables and a common recording format | Planned rows become completed entries only when the actual date and supporting artifact are supplied |
+| This register, [filled individual record](personal-contribution-record.md) and [editable contribution log](contribution-log.csv) | November-July schedule; ten filled role-based accounts per student; project evidence, learning notes and checks; conversation-supported personal contributions and reported study | Exact earlier activity dates, personal code/review confirmation and future walkthroughs |
 
 The reported two-week learning period is retained as reported. November below is the proposed month for consolidating and reviewing those concepts; it does not assert that the original study happened on invented November dates.
 
@@ -27,7 +27,7 @@ At the end of each month, compare actual recorded effort and unfinished work. If
 
 ## Monthly responsibilities and deliverables
 
-All rows below are **planned student activities** as of November 17, 2026. Existing implementation artifacts are references to inspect, not evidence that the listed personal activity has happened.
+The monthly walkthroughs and reviews below are **planned student activities** as of November 28, 2026. The reported foundation study and conversation-supported contributions are now recorded separately in the [filled individual record](personal-contribution-record.md). Existing implementation artifacts are references to inspect, not evidence that the listed personal activity has happened.
 
 | Month / package | Lior Mashaich | Sharon Elimelech | Shared learning and completion evidence |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ The final 703-message reserve is already consumed evaluation evidence. Learning 
 
 ## How completed personal entries are recorded
 
-The [editable CSV](contribution-log.csv) contains eighteen planned entries: one per student per month. Actual dates, hours, evidence links and peer-review fields are initially empty. Blank fields mean not supplied, not zero effort. Change an entry's status only after recording the corresponding activity.
+The [editable CSV](contribution-log.csv) contains eighteen populated monthly entries: one per student per month. Each includes a completed-project summary, a prepared individual account, a learning note, artifact references and existing verification. The November entries also record the shared study reported by Lior Mashaich; Lior Mashaich's conversation-supported direction is recorded explicitly. Unreported hours, exact dates and peer reviews are marked as not supplied rather than left as unexplained blanks. Future monthly walkthroughs remain planned.
 
 Each completed entry records: student; package; actual date; work actually performed; what was learned; artifact or commit; check performed and result; AI assistance; and peer review with an actual date when it occurs. Evidence can be a study note, an explanation recording, an annotated code review or the output of a check the student actually ran. A completed artifact existing in the repository is not a substitute for a personal walkthrough.
 
@@ -90,3 +90,7 @@ Each completed entry records: student; package; actual date; work actually perfo
 | Completed - peer reviewed | The other student records a review date, comments and any checked outcome |
 
 For work already performed, enter its actual past date and describe it in the student's own words. Do not alter the repository chronology to fit this calendar. Keep personal identifiers and private email content out of the public evidence log.
+
+## Filled personal record - November 28, 2026
+
+The [individual contribution and learning record](personal-contribution-record.md) now supplies twenty detailed role-based accounts across W01-W10, ten for each student. It records available personal evidence separately from project artifacts and provides the learning content and check references needed to discuss each assigned area. It does not attribute every AI-assisted code change to an individual student. The book incorporates the same accounts in section 8.7.
