@@ -1,11 +1,18 @@
 """Deployment includes allowlisted inference assets and rejects changed research artifacts."""
 
 import hashlib
+import importlib.util
 import json
+from pathlib import Path
 
 import pytest
 
-from scripts.prepare_vercel import MODEL_FILES, prepare
+SPEC = importlib.util.spec_from_file_location(
+    "phishguard_prepare_vercel", Path(__file__).resolve().parents[1] / "scripts/prepare_vercel.py"
+)
+PACKAGER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(PACKAGER)
+MODEL_FILES, prepare = PACKAGER.MODEL_FILES, PACKAGER.prepare
 
 
 @pytest.fixture
@@ -50,7 +57,7 @@ def repository(tmp_path, monkeypatch):
             return b'__version__ = "0.9.0"\n'
         return "" if args[1] == "status" else "a" * 40
 
-    monkeypatch.setattr("scripts.prepare_vercel.subprocess.check_output", git)
+    monkeypatch.setattr(PACKAGER.subprocess, "check_output", git)
     return tmp_path
 
 

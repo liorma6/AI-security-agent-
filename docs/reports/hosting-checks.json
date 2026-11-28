@@ -117,8 +117,11 @@
     "scope": "Local staged app; not a cloud deployment"
   },
   "tests": {
-    "application_suite_passed": 369,
-    "additional_packaging_tests_passed": 3
+    "application_suite_passed": 372,
+    "included_hosting_tests": 15,
+    "included_packaging_tests": 3,
+    "entrypoint": "uv run --frozen --extra pretrained --extra demo pytest",
+    "elapsed_seconds": 42.38
   },
   "provider_documentation_checked_on": "2026-11-28",
   "prepared_upload_bytes_at_first_check": 39240805,

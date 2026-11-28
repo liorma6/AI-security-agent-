@@ -360,7 +360,7 @@ Stage 4a independently repeated external preparation and scoring: prepared files
 
 ### 5.4 Web deployment verification
 
-The full 369-test suite passed after adding fifteen HTTP tests; three further packaging tests also passed. New checks cover malformed/private inputs, body/content-type limits, unavailable-model redaction, cross-origin rejection, response security headers, no file-serving routes, concurrent-request admission/recovery, private-file exclusion, frozen-artifact mismatch and preservation of existing destinations. The exact commands and scope are recorded in the stage log.
+The complete 372-test suite passed using the same pytest entrypoint as GitHub CI, including fifteen HTTP tests and three packaging tests. New checks cover malformed/private inputs, body/content-type limits, unavailable-model redaction, cross-origin rejection, response security headers, no file-serving routes, concurrent-request admission/recovery, private-file exclusion, frozen-artifact mismatch and preservation of existing destinations. The exact commands and scope are recorded in the stage log.
 
 Twelve real HTTP comparisons used three invented fixtures with each of the four preserved models. Scores, decisions, thresholds, model identities, token/truncation details and evidence matched the original local service exactly. A real staged build downloaded and verified the pinned public model. Desktop/mobile Chromium checks exercised the new page, real inference, clear, length errors and absence of overflow, external requests or JavaScript errors. These are Windows/local compatibility checks, not new research-cohort evaluation or proof of Vercel runtime compatibility. See [deployment evidence](reports/hosting-checks.json).
 

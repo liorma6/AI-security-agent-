@@ -68,7 +68,7 @@ No model weights or thresholds should be altered to make a hosting test pass. A 
 
 ## Executed checks
 
-- The 369-test application suite passed after adding 15 HTTP tests. Three additional packaging tests passed for private-file exclusion, changed-artifact rejection and destination preservation.
+- The complete 372-test suite passed using the same pytest entrypoint as GitHub CI, including 15 HTTP tests and three packaging tests for private-file exclusion, changed-artifact rejection and destination preservation.
 - A real local staged build downloaded and verified the pinned public model. The package excludes research email and preserves required original artifact hashes.
 - Twelve real HTTP comparisons (three invented fixtures per model) matched the original local service exactly for scores, decisions, thresholds, model identity, token/truncation reports and evidence. This is compatibility evidence, not a new model-quality result.
 - Desktop/mobile browser checks covered four choices, real inference, clear, length errors, absent horizontal overflow, no JavaScript errors and no external requests. [Recorded checks](reports/hosting-checks.json).
